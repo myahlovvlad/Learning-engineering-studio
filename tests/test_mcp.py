@@ -55,6 +55,11 @@ class MCPTests(unittest.TestCase):
         r=self.run_messages(calls);self.assertTrue(r[7]['result']['isError']);self.assertTrue(r[8]['result']['isError']);self.assertTrue(r[10]['result']['isError']);self.assertEqual(self.data(r[11])['stage'],'ALIGN')
     def test_unicode_and_guidance_boundary(self):
         r=self.run_messages([self.call(1,'les_create_session',session='урок'),self.call(2,'les_add_block',session='урок',base=0,id='B1',text='Оптическая плотность'),self.call(3,'les_render',session='урок'),self.call(4,'les_guidance',module='../secret')]);self.assertEqual(r[3]['result']['content'][0]['text'],'Оптическая плотность');self.assertTrue(r[4]['result']['isError'])
+    def test_developmental_audit_tools(self):
+        r=self.run_messages([{'jsonrpc':'2.0','id':1,'method':'tools/list'},self.call(2,'les_audit_create',audit='A',artifact='lesson',scope='whole',source='Original.'),self.call(3,'les_audit_evidence',audit='A',base=0,phase='before',indicator='A1.1',level='partial',locator='p1',observation='observed',rationale='reason'),self.call(4,'les_audit_score',audit='A'),self.call(5,'les_audit_export',audit='A')])
+        self.assertEqual(len([t for t in r[1]['result']['tools'] if t['name'].startswith('les_audit_')]),8)
+        self.assertEqual(self.data(r[4])['before']['earned'],2.5)
+        self.assertEqual(self.data(r[5])['state']['revision'],1)
     def test_unknown_tool(self):
         r=self.run_messages([self.call(1,'missing')]);self.assertEqual(r[1]['error']['code'],-32602)
 

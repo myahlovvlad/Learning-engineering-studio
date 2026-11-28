@@ -20,7 +20,7 @@ def main():
     with tempfile.TemporaryDirectory(prefix='les-npm-') as tmp:
         folder=Path(tmp);env={**os.environ,'LES_PYTHON':sys.executable,'npm_config_cache':str(folder/'cache')}
         packed=json.loads(subprocess.check_output([executable('npm'),'pack','--json','--pack-destination',tmp],cwd=ROOT,env=env,text=True,encoding='utf-8',timeout=120))[0]
-        expected={'bin/les-mcp.cjs','scripts/les_mcp.py','scripts/les_runtime.py','scripts/learner_state.py'}
+        expected={'bin/les-mcp.cjs','scripts/les_mcp.py','scripts/les_runtime.py','scripts/learner_state.py','scripts/developmental_audit.py','schemas/developmental-weights.json'}
         if not a.runtime_only:expected|={'SKILL.md','references/foundations.md','references/mcp.md','schemas/interaction-session.schema.json'}
         missing=expected-{f['path'] for f in packed['files']}
         if missing:raise RuntimeError('Missing package files: '+str(sorted(missing)))
@@ -29,7 +29,7 @@ def main():
         proc=subprocess.run([executable('npx'),'--offline','--yes','--package='+str(folder/packed['filename']),'les-mcp','--db',str(db)],cwd=folder,env=env,input=''.join(json.dumps(m)+'\n' for m in messages),text=True,encoding='utf-8',capture_output=True,timeout=120)
         if proc.returncode:raise RuntimeError(proc.stderr)
         out=[json.loads(line) for line in proc.stdout.splitlines()]
-        if len(out)!=3 or len(out[1]['result']['tools'])!=15 or json.loads(out[2]['result']['content'][0]['text'])['session_id']!='npm-test' or not db.is_file():raise RuntimeError('Unexpected MCP response')
-        print('PASS: npm pack -> offline npx -> MCP initialize/list/call -> SQLite (15 tools)')
+        if len(out)!=3 or len(out[1]['result']['tools'])!=23 or json.loads(out[2]['result']['content'][0]['text'])['session_id']!='npm-test' or not db.is_file():raise RuntimeError('Unexpected MCP response')
+        print('PASS: npm pack -> offline npx -> MCP initialize/list/call -> SQLite (23 tools)')
 
 if __name__=='__main__':main()

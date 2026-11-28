@@ -1,6 +1,6 @@
 {
   "name": "learning-engineering-studio",
-  "version": "2.4.0",
+  "version": "2.5.0",
   "description": "Portable educational engineering skill and local MCP launcher",
   "private": true,
   "bin": {"les-mcp": "bin/les-mcp.cjs"},

@@ -1,0 +1,559 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LES developmental audit report",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "state": {
+      "$ref": "#/$defs/state"
+    },
+    "scores": {
+      "type": "object",
+      "properties": {
+        "audit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "before": {
+          "$ref": "#/$defs/score"
+        },
+        "after": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/score"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "audit",
+        "revision",
+        "before",
+        "after"
+      ],
+      "additionalProperties": false
+    },
+    "comparison": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/comparison"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "operation": {
+            "enum": [
+              "evidence",
+              "propose",
+              "approve",
+              "apply"
+            ]
+          },
+          "state": {
+            "$ref": "#/$defs/state"
+          }
+        },
+        "required": [
+          "operation",
+          "state"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "limitation": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "schema_version",
+    "state",
+    "scores",
+    "comparison",
+    "history",
+    "limitation"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "evidence": {
+      "type": "object",
+      "properties": {
+        "level": {
+          "enum": [
+            "absent",
+            "partial",
+            "full",
+            "unknown",
+            "na"
+          ]
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "observation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "level",
+        "locator",
+        "observation",
+        "rationale"
+      ],
+      "additionalProperties": false
+    },
+    "evidenceMap": {
+      "type": "object",
+      "properties": {
+        "A1.1": {
+          "$ref": "#/$defs/evidence"
+        },
+        "A1.2": {
+          "$ref": "#/$defs/evidence"
+        },
+        "A1.3": {
+          "$ref": "#/$defs/evidence"
+        },
+        "A2.1": {
+          "$ref": "#/$defs/evidence"
+        },
+        "A2.2": {
+          "$ref": "#/$defs/evidence"
+        },
+        "A2.3": {
+          "$ref": "#/$defs/evidence"
+        },
+        "A3.1": {
+          "$ref": "#/$defs/evidence"
+        },
+        "A3.2": {
+          "$ref": "#/$defs/evidence"
+        },
+        "B1.1": {
+          "$ref": "#/$defs/evidence"
+        },
+        "B1.2": {
+          "$ref": "#/$defs/evidence"
+        },
+        "B1.3": {
+          "$ref": "#/$defs/evidence"
+        },
+        "B1.4": {
+          "$ref": "#/$defs/evidence"
+        },
+        "B2.1": {
+          "$ref": "#/$defs/evidence"
+        },
+        "B2.2": {
+          "$ref": "#/$defs/evidence"
+        },
+        "B2.3": {
+          "$ref": "#/$defs/evidence"
+        },
+        "B2.4": {
+          "$ref": "#/$defs/evidence"
+        },
+        "B3.1": {
+          "$ref": "#/$defs/evidence"
+        },
+        "B3.2": {
+          "$ref": "#/$defs/evidence"
+        },
+        "B3.3": {
+          "$ref": "#/$defs/evidence"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "group": {
+      "type": "object",
+      "properties": {
+        "earned": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "assessed": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "unknown": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "na": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        }
+      },
+      "required": [
+        "earned",
+        "assessed",
+        "unknown",
+        "na"
+      ],
+      "additionalProperties": false
+    },
+    "score": {
+      "type": "object",
+      "properties": {
+        "groups": {
+          "type": "object",
+          "properties": {
+            "A1": {
+              "$ref": "#/$defs/group"
+            },
+            "A2": {
+              "$ref": "#/$defs/group"
+            },
+            "A3": {
+              "$ref": "#/$defs/group"
+            },
+            "B1": {
+              "$ref": "#/$defs/group"
+            },
+            "B2": {
+              "$ref": "#/$defs/group"
+            },
+            "B3": {
+              "$ref": "#/$defs/group"
+            }
+          },
+          "required": [
+            "A1",
+            "A2",
+            "A3",
+            "B1",
+            "B2",
+            "B3"
+          ],
+          "additionalProperties": false
+        },
+        "earned": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "assessed": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "unknown": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "na": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "range": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "normalized_assessed": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "groups",
+        "earned",
+        "assessed",
+        "unknown",
+        "na",
+        "range",
+        "normalized_assessed"
+      ],
+      "additionalProperties": false
+    },
+    "state": {
+      "type": "object",
+      "properties": {
+        "audit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "artifact": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rubric": {
+          "const": "2.1"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "phase": {
+          "enum": [
+            "AUDIT",
+            "APPROVAL",
+            "REVALIDATE"
+          ]
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "before": {
+          "$ref": "#/$defs/evidenceMap"
+        },
+        "after": {
+          "$ref": "#/$defs/evidenceMap"
+        },
+        "proposals": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "indicators": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "A1.1",
+                    "A1.2",
+                    "A1.3",
+                    "A2.1",
+                    "A2.2",
+                    "A2.3",
+                    "A3.1",
+                    "A3.2",
+                    "B1.1",
+                    "B1.2",
+                    "B1.3",
+                    "B1.4",
+                    "B2.1",
+                    "B2.2",
+                    "B2.3",
+                    "B2.4",
+                    "B3.1",
+                    "B3.2",
+                    "B3.3"
+                  ]
+                }
+              },
+              "old": {
+                "type": "string",
+                "minLength": 1
+              },
+              "new": {
+                "type": "string",
+                "minLength": 1
+              },
+              "rationale": {
+                "type": "string",
+                "minLength": 1
+              },
+              "depends": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "required": [
+              "indicators",
+              "old",
+              "new",
+              "rationale",
+              "depends"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "decisions": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "decision": {
+                "enum": [
+                  "accepted",
+                  "rejected"
+                ]
+              },
+              "author_statement": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "decision",
+              "author_statement"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "revised": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "revised_sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "applied": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "audit",
+        "artifact",
+        "scope",
+        "rubric",
+        "revision",
+        "phase",
+        "source",
+        "source_sha256",
+        "before",
+        "after",
+        "proposals",
+        "decisions",
+        "revised",
+        "revised_sha256",
+        "applied"
+      ],
+      "additionalProperties": false
+    },
+    "comparison": {
+      "type": "object",
+      "properties": {
+        "audit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "comparable": {
+          "type": "boolean"
+        },
+        "before": {
+          "$ref": "#/$defs/score"
+        },
+        "after": {
+          "$ref": "#/$defs/score"
+        },
+        "delta": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": -100,
+              "maximum": 100
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "remaining": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "A1.1",
+              "A1.2",
+              "A1.3",
+              "A2.1",
+              "A2.2",
+              "A2.3",
+              "A3.1",
+              "A3.2",
+              "B1.1",
+              "B1.2",
+              "B1.3",
+              "B1.4",
+              "B2.1",
+              "B2.2",
+              "B2.3",
+              "B2.4",
+              "B3.1",
+              "B3.2",
+              "B3.3"
+            ]
+          }
+        }
+      },
+      "required": [
+        "audit",
+        "revision",
+        "comparable",
+        "before",
+        "after",
+        "delta",
+        "remaining"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

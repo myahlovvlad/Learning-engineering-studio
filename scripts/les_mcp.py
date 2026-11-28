@@ -7,8 +7,9 @@ import sys
 from pathlib import Path
 from les_runtime import Runtime, STAGES
 from learner_state import LearnerStore, recommendation
+from developmental_audit import AuditStore, WEIGHTS, LEVELS
 
-VERSION = '2.4.0'
+VERSION = '2.5.0'
 LEGACY = ('2025-11-25', '2025-06-18', '2025-03-26')
 MODERN = '2026-07-28'
 VERSIONS = (MODERN,) + LEGACY
@@ -81,6 +82,17 @@ class Server:
             add('les_record_attempt','Record voluntary pseudonymous learner evidence, only with permission. Score and prediction use the same rubric scale.',{'learner':IDENT,'task':IDENT,'actual':SCORE,'prediction':SCORE,'assistance':ASSIST,'reflection':{'type':'string','maxLength':100000}},self.record,['learner','task','actual'])
             add('les_learner_summary','Read learner evidence and descriptive calibration, not diagnosis.',{'learner':IDENT},learner.summary,read=True)
         add('les_feedback','Suggest a provisional support action; restricted assessment returns record_only.',{'actual':SCORE,'prediction':SCORE,'assistance':ASSIST,'restricted':BOOL},recommendation,['actual'],True)
+        audit_store=AuditStore(runtime)
+        aid={'audit':IDENT}; ab={**aid,'base':REV}
+        ids={'type':'array','items':IDENT,'maxItems':100}
+        add('les_audit_create','Create audit with immutable original source and scope.',{**aid,'artifact':IDENT,'scope':TEXT,'source':TEXT},audit_store.create)
+        add('les_audit_evidence','Record evidence for one indicator and phase; include explicit unknown or na.',{**ab,'phase':enum(['before','after']),'indicator':enum(WEIGHTS),'level':enum(LEVELS),'locator':TEXT,'observation':TEXT,'rationale':TEXT},audit_store.evidence)
+        add('les_audit_score','Calculate deterministic scores and coverage.',aid,audit_store.scores,read=True)
+        add('les_audit_propose','Register immutable exact replacement and dependencies.',{**ab,'id':IDENT,'indicators':{'type':'array','items':enum(WEIGHTS),'minItems':1,'maxItems':19},'old':TEXT,'new':TEXT,'rationale':TEXT,'depends':ids},audit_store.propose)
+        add('les_audit_approve','Record explicit author decision only after user instruction; never fabricate author_statement.',{**ab,'id':IDENT,'decision':enum(['accepted','rejected']),'author_statement':TEXT},audit_store.approve)
+        add('les_audit_validate','Preview or commit approved exact replacements to audit snapshot; never writes source file.',{**ab,'ids':ids,'source_sha256':IDENT,'commit':BOOL},audit_store.validate,['audit','base','ids','source_sha256'])
+        add('les_audit_compare','Compare same-scope before/after scores; incomplete data suppresses delta.',aid,audit_store.compare,read=True)
+        add('les_audit_export','Return JSON report and revision history; no file writes.',aid,audit_store.export,read=True)
     @staticmethod
     def preview(question,options,recommended,reason):
         ids=[o['id'] for o in options]

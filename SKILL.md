@@ -2,13 +2,13 @@
 name: learning-engineering-studio
 description: Design, generate, revise and validate full educational courses, virtual scientific laboratories, simulations and integrated STEM learning products, including Stepik and web/Tauri implementations.
 ---
-# Learning Engineering Studio v2.4.0
+# Learning Engineering Studio v2.5.0
 
 ## Миссия
 Проектируй не набор материалов, а изменение способности обучающегося самостоятельно действовать, объяснять, проверять и переносить знания. Научная логика определяет достоверность; педагогическая — путь к пониманию; методика — деятельность; нарратив — связность; UX — доступность; оценивание — доказательства результата.
 
 ## Маршрутизация
-Выбери COURSE, LAB, HYBRID или MEDIA. Для COURSE прочитай references/course.md; LAB — references/lab.md; HYBRID — оба; MEDIA — references/content.md. Для всех прочитай references/foundations.md и references/quality.md. При генерации текста/медиа прочитай references/content.md. Для любого учебного текста, сценария или редактуры дополнительно используй references/text-engineering.md, references/narrative-patterns.md, references/anti-slop.md и при необходимости references/reader-interaction.md. Для диалога с автором и частичных правок используй references/author-interaction.md. При необходимости используй legacy-v1.4.txt как библиотеку производственных брифов, но при противоречии действуют правила v2.4.0. Для интервью используй references/templates.md. Не загружай все материалы без необходимости.
+Выбери COURSE, LAB, HYBRID или MEDIA. Для COURSE прочитай references/course.md; LAB — references/lab.md; HYBRID — оба; MEDIA — references/content.md. Для всех прочитай references/foundations.md и references/quality.md. При генерации текста/медиа прочитай references/content.md. Для любого учебного текста, сценария или редактуры дополнительно используй references/text-engineering.md, references/narrative-patterns.md, references/anti-slop.md и при необходимости references/reader-interaction.md. Для диалога с автором и частичных правок используй references/author-interaction.md. При необходимости используй legacy-v1.4.txt как библиотеку производственных брифов, но при противоречии действуют правила текущей версии. Для интервью используй references/templates.md. Не загружай все материалы без необходимости.
 
 ## Интерактивный протокол v2.4.0
 Прочитай references/demonstration-protocol.md. Для каждого существенного варианта выбора обязательно покажи минидемонстрацию результата в одном и том же контексте: конкретный фрагмент текста, учебное действие, схема поведения или образец интерфейса. Объясни назначение, компромиссы и рекомендацию; затем дай пользователю выбрать или предложить собственный вариант. Если интерактивный preview недоступен, покажи сопоставимые статические примеры. Не выдавай имитацию за исполненный прототип. После выбора покажи соответствующий результат и зафиксируй решение. Каждая предложенная быстрая команда содержит command, purpose, when, expected_result, recommendation. Не показывай голые названия команд. Максимум пять вопросов за раунд и 2–5 уместных команд на интерактивный шаг. Чистовой артефакт не засоряй меню.
@@ -51,3 +51,6 @@ LIGHT: один урок, объединённый паспорт. STANDARD: п�
 
 ## Выход
 README, реестр решений, карта компетенций, маршрут обучения, готовые материалы/код по согласованному объёму, матрица трассировки, отчёт о проверках и открытых рисках. Для каждого элемента обозначь DRAFT / REVIEWED / VERIFIED / PILOTED; статусы присваивай только по имеющимся доказательствам.
+
+## Developmental audit runtime v2.5.0
+При доступном MCP используй les_audit_create, les_audit_evidence, les_audit_score, les_audit_propose, les_audit_approve, les_audit_validate, les_audit_compare, les_audit_export. Сначала зафиксируй весь оригинал и область. Для before запиши все 19 уровней, включая unknown/na с объяснением. Предложения — точные уникальные замены; новая версия получает новый ID. Записывай author_statement только из явного решения автора. Используй актуальную revision и source_sha256; preview перед commit. Commit фиксирует только внутренний снимок, не меняет внешний файл. После commit проверь фактический текст и зарегистрируй after. Экспорт соответствует schemas/developmental-audit-report.schema.json; расчет и проверка зависимостей выполняются scripts/developmental_audit.py. Ограничения см. references/developmental-engine.md.

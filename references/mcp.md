@@ -1,4 +1,4 @@
-# LES MCP v2.4.0
+# LES MCP v2.5.0
 Local stdio tools adapter over the existing SQLite Runtime and LearnerStore. Python >=3.10, standard library. No network listener, no LLM API key, no shell execution from tool calls. The transport implements the basic tools subset of handshake-based MCP 2025-03-26/2025-06-18/2025-11-25 and per-request 2026-07-28 discovery/tools; local raw JSON-RPC tests cover 2025-11-25 and 2026-07-28, not full official conformance or all clients. References: https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle and https://modelcontextprotocol.io/specification/2026-07-28/server/discover.
 
 ## Windows PowerShell, from a cloned repository
@@ -55,3 +55,6 @@ Call les_create_session with session=HPLC-01; read quick_commands. Use les_previ
 
 ## Privacy and limitations
 The local client can access configured author DB. Learner tools are hidden unless explicitly started with --learner-db /separate/path/learner.sqlite; never point them at author DB. Host must enforce user confirmation and trust boundary. Do not expose local server to the Internet; no authentication/multi-tenant isolation or encrypted store. Do not commit DB files. Feedback thresholds are provisional. Runtime internal block format is not full prior LDM schema. No GUI or official conformance suite. MCP does not independently generate pedagogical content or verify its scientific correctness.
+
+## Developmental audit tools
+Eight tools use the same local author database. See [contract](developmental-engine.md). No external document write, authentication of author statements, or independent pedagogical assessment.

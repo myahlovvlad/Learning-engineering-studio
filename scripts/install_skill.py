@@ -13,7 +13,7 @@ SOURCE='myahlovvlad/Learning-engineering-studio'
 PACKAGE='skills@1.5.22'
 ROOT=Path(__file__).resolve().parents[1]
 AGENTS={'codex':('.agents/skills','.codex/skills'), 'claude-code':('.claude/skills',), 'qwen-code':('.qwen/skills',)}
-REQUIRED=('SKILL.md','references/foundations.md','references/demonstration-protocol.md','references/mcp.md','scripts/les_runtime.py','scripts/learner_state.py','scripts/les_mcp.py','schemas/interaction-session.schema.json')
+REQUIRED=('scripts/developmental_audit.py','schemas/developmental-weights.json','schemas/developmental-audit-report.schema.json','SKILL.md','references/foundations.md','references/demonstration-protocol.md','references/mcp.md','scripts/les_runtime.py','scripts/learner_state.py','scripts/les_mcp.py','schemas/interaction-session.schema.json')
 
 def node_supported(version):
     m=re.fullmatch(r'v?(\d+)\.(\d+)\.(\d+)',version.strip())
