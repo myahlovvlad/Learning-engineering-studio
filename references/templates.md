@@ -11,3 +11,10 @@ ID / миссия / начальное состояние / параметры �
 competency_id,objective_id,task_id,content_id,assessment_id,evidence_path,status. Проверяй отсутствующие связи и дубли.
 ## Редакторская карточка
 Аудитория / жанр / регистр / сквозной вопрос / термины / пример эталонного абзаца / нежелательные обороты / требования к озвучке / визуальный контракт / критерии научной и смысловой проверки.
+
+## Контракты текста v2.1
+Text brief: genre / audience / prerequisites / reader goal / scientific invariants / evidence IDs / tone / reference excerpt / prohibited patterns / composition / disclosure strategy / accessibility.
+Block: stable ID / role / prerequisite / claim IDs / incoming question / text / output understanding / outgoing link / interaction IDs / revision / status / locked.
+Interaction: ID / block / prompt / expected learner action / response type / rubric / misconception branches / feedback timing / hints / recovery / static fallback / accessibility.
+Edit request: target IDs or quoted span / operation / purpose / constraints / locked context / desired depth / impact / alternatives / selected patch / verification / revision.
+Decision record: ID / question / options / recommendation / user decision / rationale / affected IDs / date / status. Unknown != approved.
