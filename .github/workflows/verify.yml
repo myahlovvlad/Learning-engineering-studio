@@ -31,3 +31,6 @@ jobs:
         run: python scripts/smoke_npm.py
       - name: Vercel discovery and installation (temporary local project)
         run: python scripts/install_skill.py --smoke --source .
+      - name: Vercel installation from public GitHub repository
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: python scripts/install_skill.py --smoke --source myahlovvlad/Learning-engineering-studio

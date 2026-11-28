@@ -30,6 +30,6 @@ def main():
         if proc.returncode:raise RuntimeError(proc.stderr)
         out=[json.loads(line) for line in proc.stdout.splitlines()]
         if len(out)!=3 or len(out[1]['result']['tools'])!=15 or json.loads(out[2]['result']['content'][0]['text'])['session_id']!='npm-test' or not db.is_file():raise RuntimeError('Unexpected MCP response')
-        print('PASS: npm pack → offline npx → MCP initialize/list/call → SQLite (15 tools)')
+        print('PASS: npm pack -> offline npx -> MCP initialize/list/call -> SQLite (15 tools)')
 
 if __name__=='__main__':main()

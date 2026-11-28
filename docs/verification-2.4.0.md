@@ -18,3 +18,6 @@ package.json 43cd6a26cb79140557ff479554a77d5a84a89a92
 Prior runtime and tests matched existing Git blobs.
 ## Open gates
 Real Vercel installation in Windows/Linux, actual Codex/Claude/Qwen tool invocation, official MCP conformance, adversarial input and multi-process load, full LDM integration, GUI, remote auth and pedagogical pilot. Human acceptance not recorded.
+
+## First GitHub Actions run (46150736578, a371162)
+Linux: all 30 unit tests, skill layout, full npm package smoke, Vercel Skills 1.5.22 discovery and actual installation from local checkout into Codex, Claude Code and Qwen Code project directories passed. Installed MCP entrypoints returned --help successfully. Windows: 30 unit tests and layout passed; npm smoke reached final success print but failed on Unicode arrow in CP1252. Replaced arrows in script output with ASCII; local regression with PYTHONIOENCODING=cp1252 passed. Windows and direct public GitHub installation require subsequent CI evidence. https://github.com/myahlovvlad/Learning-engineering-studio/actions/runs/46150736578

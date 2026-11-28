@@ -19,3 +19,5 @@ Wrapper pins known published skills@1.5.22 for reproducibility, not a claim that
 See mcp.md. Vercel installation distributes instructions and scripts; register local server separately. For offline use clone/copy full source and run Python directly.
 ## Evidence
 Local npm MCP package launch passed. Vercel CLI actual download is blocked here: Node 22.16.0 < 22.20.0; offline npm cache lacks skills package; terminal GitHub DNS unavailable. Run smoke in a network-enabled target environment. Do not report agent activation based on files alone.
+
+GitHub Actions run 46150736578 verified installation from a local repository checkout into all three target agent directories on Linux using skills@1.5.22. The first Windows run passed unit tests and layout but failed on the npm smoke's Unicode console output; an ASCII output fix was made. Check latest CI before claiming Windows or remote-source installation.
