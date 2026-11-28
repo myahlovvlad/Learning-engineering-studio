@@ -1,0 +1,9 @@
+# Local runtime MVP
+Python 3.10+ standard library and SQLite. Use python scripts/les_runtime.py --db project.sqlite <command>; see --help.
+init SESSION creates a session at DISCOVER. show SESSION emits state and menus. advance SESSION STAGE --base REV checks adjacency and current revision. question SESSION TEXT --base REV adds an unresolved question (max five). resolve SESSION --base REV clears the round. decision SESSION ID TEXT --base REV records acceptance. block SESSION ID TEXT --base REV creates a block; --depends ID can repeat for existing prerequisites. edit SESSION ID TEXT --base REV [--semantic] updates text and flags transitive dependents. lock, unlock, approve are explicit operations with ID and base revision. history SESSION emits application events; render SESSION emits Markdown; impact SESSION ID returns dependent IDs.
+Transactions and optimistic session revision checks protect mutations. Application history is not tamper-proof. Menus are agent aliases, not AI calls. Stage transitions do not establish scientific correctness. Internal minimal block format is not full LDM compatibility.
+
+## Learner evidence
+python scripts/learner_state.py --db learner.sqlite record L1 T1 60 --prediction 80 --assistance independent --reflection "Next goal"
+python scripts/learner_state.py --db learner.sqlite summary L1
+Use pseudonymous identifiers and voluntary predicted rubric scores on the same 0–100 scale as actual scores. Only independent attempts with predictions enter descriptive mean signed error. Compare comparable tasks only; software cannot verify rubric equivalence. Recommendation helper uses provisional 20-point discrepancy and 80-score heuristics, not validated mastery thresholds; restricted assessment returns record_only. No psychological diagnosis. Keep learner and author databases separate. Do not commit real learner records.
