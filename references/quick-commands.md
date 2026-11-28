@@ -12,3 +12,6 @@ Aliases are conversational conventions, not installed slash commands. Natural re
 ## Learner commands
 /hint: smallest helpful hint; /why: causal explanation; /example: worked example in practice; /retry: another attempt; /check: rubric feedback; /predict: expected result; /confidence: optional self-estimate; /reflect: strategy and evidence; /challenge: harder or transfer task; /skip: optional activity; /recap: retrieve/summarize concepts; /next: advance when permitted.
 In restricted assessment suppress solution-revealing commands. For struggling novice prefer /hint or /example; after success prefer /why, /challenge, /reflect. Keep menu outside deliverable and omit when no further interaction is useful.
+
+## Developmental audit
+/dev-audit: матрица и предложения без изменения материала; /dev-ood: карта ориентировки и предметные задачи; /dev-approve ID: явное согласие на конкретную версию правки; /dev-revalidate: повторный аудит. См. developmental-pedagogy-auditor.md для назначения, условий и примеров. /fix не обходит согласование.
