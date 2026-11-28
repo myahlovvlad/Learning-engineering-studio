@@ -6,3 +6,5 @@ __pycache__/
 *.sqlite-shm
 *.db
 .venv/
+node_modules/
+*.tgz

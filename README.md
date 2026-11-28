@@ -1,12 +1,12 @@
 # Learning Engineering Studio
 
-**v2.3.0 · Agent Skill for educational engineering**
+**v2.4.0 · Agent Skill for educational engineering**
 
 Система совместного проектирования научных курсов, виртуальных лабораторий, учебных текстов и мультимедиа. Объединяет развивающее обучение, теорию деятельности, 4C/ID, ICAP, продуктивную неудачу, мотивацию, метапознание, научный сторителлинг и редакторский аудит AI-slop.
 
 ## Установка
 
-Используется [Vercel Skills CLI](https://github.com/vercel-labs/skills). Требуется совместимая версия Node.js/npm и доступ к репозиторию.
+Используется [Vercel Skills CLI](https://github.com/vercel-labs/skills). Для актуального Vercel CLI требуется Node.js >=22.20.0, npm и сеть.
 
 ```bash
 npx skills add myahlovvlad/Learning-engineering-studio
@@ -19,6 +19,26 @@ npx skills add myahlovvlad/Learning-engineering-studio --skill learning-engineer
 ```
 
 Без -g установка выполняется в проект. Для других агентов выбирайте поддерживаемую среду в интерактивном меню. Подробности и альтернативы для ChatGPT, Perplexity, DeepSeek: [Installation](references/installation.md). Нативный импорт облачных Skills зависит от платформы; npx не устанавливает их в облачный аккаунт.
+
+## MCP — реальные инструменты агента
+
+Нативный локальный stdio-сервер, Python >=3.10, без API-ключа и внешних зависимостей. 15 основных инструментов; ещё 2 при явном включении отдельной ученической базы.
+
+```bash
+git clone https://github.com/myahlovvlad/Learning-engineering-studio.git
+cd Learning-engineering-studio
+python scripts/les_mcp.py --help
+python scripts/install_skill.py
+python scripts/install_skill.py --smoke --source .
+```
+
+Команда проверки preflight не меняет конфигурацию. Smoke выполняет реальную установку Vercel в изолированном временном проекте при наличии сети. Для регистрации MCP используйте абсолютные пути (пример PowerShell в [MCP guide](references/mcp.md)). Отдельный npm-launcher без публикации в реестре:
+
+```bash
+npx --yes --package=github:myahlovvlad/Learning-engineering-studio les-mcp --db /absolute/path/project.sqlite
+```
+
+GitHub-вариант команды требует сети и пока не испытан в целевых клиентах. Локальный npm tarball → npx → MCP → SQLite проверен.
 
 ## Быстрый старт
 
@@ -75,7 +95,7 @@ python -m unittest discover -s tests -v
 
 ## Статус и ограничения
 
-Это релиз инструкций и локального MVP, не завершённая образовательная платформа. Полная совместимость с прежним LDM, GUI, MCP, автоматическая генерация через API, облачные адаптеры и педагогическая валидация не входят в реализованный объём. Сценарии тестирования поставляются в tests; установка npx и обнаружение скилла в конкретных агентах требуют проверки в целевых средах. Не трактуйте метакогнитивные показатели как психологический диагноз.
+Это релиз инструкций и локального MVP, не завершённая образовательная платформа. MCP stdio MVP реализован; полная совместимость с прежним LDM, GUI, автоматическая генерация через API, удалённый HTTP MCP и педагогическая валидация остаются за пределами релиза. Локально пройдены 30 тестов (Python 3.13), включая протокольные тесты и отдельный npm smoke. Внешняя установка Vercel Skills заблокирована в проверочной среде: Node 22.16.0 и отсутствие доступа к npm/GitHub из терминала. Реальная активация в Codex/Claude/Qwen ещё не проверена. См. [отчёт](docs/verification-2.4.0.md). Не трактуйте метакогнитивные показатели как психологический диагноз.
 
 ## Разработка
 

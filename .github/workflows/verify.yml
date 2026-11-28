@@ -1,0 +1,33 @@
+name: LES verification
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Python regression
+        run: python -m unittest discover -s tests -v
+      - name: Skill package structure
+        run: python scripts/install_skill.py --layout-only
+      - name: MCP npm launcher
+        run: python scripts/smoke_npm.py
+      - name: Vercel discovery and installation (temporary local project)
+        run: python scripts/install_skill.py --smoke --source .
