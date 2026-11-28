@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "session_id": "demo-rewrite",
+  "actor": "author",
+  "mode": "CO_DESIGN",
+  "stage": "REVIEW",
+  "revision": 0,
+  "known": {
+    "audience": "Первый курс"
+  },
+  "assumptions": [
+    "Научно-популярная подача"
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "value": "Проблемная композиция",
+      "status": "proposed"
+    }
+  ],
+  "open_questions": [
+    "Подходит ли глубина объяснения?"
+  ],
+  "artifact_refs": [],
+  "quick_commands": [
+    {
+      "command": "/compare",
+      "purpose": "Сравнить подходы",
+      "when": "Не выбрана композиция",
+      "recommended": true
+    },
+    {
+      "command": "/style",
+      "purpose": "Изменить голос",
+      "when": "Не подходит тональность"
+    }
+  ],
+  "next_action": "Получить обратную связь. Демонстрационный снимок."
+}

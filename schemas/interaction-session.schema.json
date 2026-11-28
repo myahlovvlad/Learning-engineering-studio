@@ -1,0 +1,158 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LES interaction session",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "session_id",
+    "actor",
+    "mode",
+    "stage",
+    "revision",
+    "known",
+    "assumptions",
+    "decisions",
+    "open_questions",
+    "artifact_refs",
+    "quick_commands",
+    "next_action"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "session_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "actor": {
+      "enum": [
+        "author",
+        "learner"
+      ]
+    },
+    "mode": {
+      "enum": [
+        "GRILL_ME",
+        "QUICK_START",
+        "CO_DESIGN",
+        "CRITIQUE",
+        "BUILD",
+        "REFINE",
+        "LEARN"
+      ]
+    },
+    "stage": {
+      "enum": [
+        "DISCOVER",
+        "ALIGN",
+        "PROTOTYPE",
+        "REVIEW",
+        "REFINE",
+        "BUILD",
+        "VERIFY",
+        "RELEASE",
+        "LEARN"
+      ]
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "known": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "value",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "value": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "proposed",
+              "accepted",
+              "rejected"
+            ]
+          },
+          "rationale": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "maxItems": 5
+    },
+    "artifact_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "quick_commands": {
+      "type": "array",
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "command",
+          "purpose",
+          "when"
+        ],
+        "properties": {
+          "command": {
+            "type": "string",
+            "pattern": "^/[a-z_]+$"
+          },
+          "purpose": {
+            "type": "string",
+            "minLength": 1
+          },
+          "when": {
+            "type": "string",
+            "minLength": 1
+          },
+          "recommended": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "next_action": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}
